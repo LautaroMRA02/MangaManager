@@ -1,0 +1,1 @@
+from app.plugins.libraries.anilist.scraper import AniListScraper
