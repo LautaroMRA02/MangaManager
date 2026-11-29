@@ -2,21 +2,23 @@
 import requests
 
 from app.plugins.base import (
-    BaseScraper,
     MangaSearchResult,
     ChapterSearchResult,
     ChapterPage,
 )
 
+from app.plugins.libraries.base import LibraryPlugin
 
-class MangaDexScraper(BaseScraper):
-
+class MangaDexScraper(LibraryPlugin):
     name = "MangaDex"
+    plugin_id = "mangadex"
+    version = "1.0.0"
+    description = "Biblioteca online de manga con búsqueda mediante la API de MangaDex."
     source_id = "mangadex"
-
     BASE_URL = "https://api.mangadex.org"
-
     def __init__(self):
+        super().__init__()
+
         self.session = requests.Session()
         self.session.headers.update({
             "User-Agent": "MangaManager/1.0"

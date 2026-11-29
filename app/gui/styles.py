@@ -1,15 +1,91 @@
+from string import Template
 
-APP_STYLE = """
+
+# ==========================================================
+# PALETA DE COLORES
+# Modificá estos valores para cambiar el tema de la aplicación.
+# ==========================================================
+
+# PALETTE = {
+#     "BACKGROUND": "#1e1e2e",
+#     "SURFACE": "#181825",
+#     "SURFACE_HOVER": "#242438",
+#     "SURFACE_ALT": "#313244",
+#     "SURFACE_HOVER_ALT": "#45475a",
+#     "SURFACE_ACTIVE": "#45405f",
+#     "SURFACE_PRESSED": "#585b70",
+#     "BORDER": "#313244",
+#     "BORDER_LIGHT": "#45475a",
+#     "BORDER_HOVER": "#585b70",
+#     "ACCENT": "#cba6f7",
+#     "ACCENT_HOVER": "#b4befe",
+#     "ACCENT_STRONG": "#6448CE",
+#     "ACCENT_STRONG_HOVER": "#7656E8",
+#     "TEXT": "#cdd6f4",
+#     "TEXT_MUTED": "#a6adc8",
+#     "TEXT_SUBTLE": "#9399b2",
+#     "TEXT_DISABLED": "#6c7086",
+#     "TEXT_ON_ACCENT": "#1e1e2e",
+#     "WHITE": "#ffffff",
+#     "SUCCESS": "#a6e3a1",
+#     "SUCCESS_BG": "#263b35",
+#     "WARNING": "#f9e2af",
+#     "INFO": "#89dceb",
+#     "INFO_BG": "#263b4d",
+#     "DANGER": "#f38ba8",
+#     "DANGER_BG": "#49283a",
+# }
+PALETTE = {
+    "BACKGROUND": "#101014",
+    "SURFACE": "#15151c",
+    "SURFACE_HOVER": "#1c1b25",
+    "SURFACE_ALT": "#22212d",
+    "SURFACE_HOVER_ALT": "#302d3d",
+    "SURFACE_ACTIVE": "#39314f",
+    "SURFACE_PRESSED": "#48405e",
+
+    "BORDER": "#252330",
+    "BORDER_LIGHT": "#353142",
+    "BORDER_HOVER": "#514767",
+
+    "ACCENT": "#b89af7",
+    "ACCENT_HOVER": "#c8adff",
+    "ACCENT_STRONG": "#7652c8",
+    "ACCENT_STRONG_HOVER": "#8965df",
+
+    "TEXT": "#e2dff0",
+    "TEXT_MUTED": "#aaa5bd",
+    "TEXT_SUBTLE": "#817b96",
+    "TEXT_DISABLED": "#575365",
+    "TEXT_ON_ACCENT": "#ffffff",
+    "WHITE": "#ffffff",
+
+    "SUCCESS": "#8fcea5",
+    "SUCCESS_BG": "#1c3029",
+
+    "WARNING": "#e8c98d",
+
+    "INFO": "#83c5df",
+    "INFO_BG": "#1c2c38",
+
+    "DANGER": "#e58fa5",
+    "DANGER_BG": "#38202d",
+}
+
+# ==========================================================
+# HOJA DE ESTILOS
+# Los valores $NOMBRE se reemplazan usando PALETTE.
+# ==========================================================
+
+_STYLE_TEMPLATE = Template(r"""
 /* ========================
    PALETA GENERAL
    ======================== */
 
-QMainWindow {
-    background-color: #1e1e2e;
-}
+
 
 QWidget {
-    color: #cdd6f4;
+    color: $TEXT;
     font-family: "Ubuntu";
     font-size: 13px;
 }
@@ -19,11 +95,11 @@ QWidget {
    ======================== */
 
 QFrame#Sidebar {
-    background-color: #181825;
+    background-color: $SURFACE;
     border: none;
 }
 QFrame#SidebarSeparator {
-    background-color: #313244;
+    background-color: $SURFACE_ALT;
     border: none;
     max-height: 1px;
     margin-top: 8px;
@@ -32,7 +108,7 @@ QFrame#SidebarSeparator {
 
 QPushButton#AppTitle {
     background-color: transparent;
-    color: #cdd6f4;
+    color: $TEXT;
     font-size: 20px;
     font-weight: bold;
     text-align: left;
@@ -42,7 +118,7 @@ QPushButton#AppTitle {
 
 QPushButton#SidebarButton {
     background-color: transparent;
-    color: #a6adc8;
+    color: $TEXT_MUTED;
     text-align: left;
     padding: 11px 14px;
     border: none;
@@ -51,13 +127,13 @@ QPushButton#SidebarButton {
 }
 
 QPushButton#SidebarButton:hover {
-    background-color: #313244;
-    color: #cdd6f4;
+    background-color: $SURFACE_ALT;
+    color: $TEXT;
 }
 
 QPushButton#SidebarButton:checked {
-    background-color: #45405f;
-    color: #cba6f7;
+    background-color: $SURFACE_ACTIVE;
+    color: $ACCENT;
     font-weight: bold;
 }
 
@@ -68,11 +144,11 @@ QPushButton#SidebarButton:checked {
 QLabel#SectionTitle {
     font-size: 23px;
     font-weight: bold;
-    color: #cdd6f4;
+    color: $TEXT;
 }
 
 QLabel#Muted {
-    color: #9399b2;
+    color: $TEXT_SUBTLE;
 }
 
 /* ========================
@@ -80,34 +156,34 @@ QLabel#Muted {
    ======================== */
 
 QPushButton {
-    background-color: #313244;
-    color: #cdd6f4;
+    background-color: $SURFACE_ALT;
+    color: $TEXT;
     border: none;
     border-radius: 8px;
     padding: 9px 14px;
 }
 
 QPushButton:hover {
-    background-color: #45475a;
+    background-color: $SURFACE_HOVER_ALT;
 }
 
 QPushButton:pressed {
-    background-color: #585b70;
+    background-color: $SURFACE_PRESSED;
 }
 
 QPushButton:disabled {
-    background-color: #242438;
-    color: #6c7086;
+    background-color: $SURFACE_HOVER;
+    color: $TEXT_DISABLED;
 }
 
 QPushButton#Primary {
-    background-color: #cba6f7;
-    color: #1e1e2e;
+    background-color: $ACCENT;
+    color: $BACKGROUND;
     font-weight: bold;
 }
 
 QPushButton#Primary:hover {
-    background-color: #b4befe;
+    background-color: $ACCENT_HOVER;
 }
 
 /* ========================
@@ -118,27 +194,27 @@ QLineEdit,
 QTextEdit,
 QPlainTextEdit,
 QComboBox {
-    background-color: #181825;
-    color: #cdd6f4;
-    border: 1px solid #45475a;
+    background-color: $SURFACE;
+    color: $TEXT;
+    border: 1px solid $SURFACE_HOVER_ALT;
     border-radius: 8px;
     padding: 9px;
-    selection-background-color: #585b70;
-    selection-color: #ffffff;
+    selection-background-color: $SURFACE_PRESSED;
+    selection-color: $WHITE;
 }
 
 QLineEdit:focus,
 QTextEdit:focus,
 QPlainTextEdit:focus,
 QComboBox:focus {
-    border: 1px solid #cba6f7;
+    border: 1px solid $ACCENT;
 }
 
 QComboBox QAbstractItemView {
-    background-color: #181825;
-    color: #cdd6f4;
-    selection-background-color: #45405f;
-    border: 1px solid #45475a;
+    background-color: $SURFACE;
+    color: $TEXT;
+    selection-background-color: $SURFACE_ACTIVE;
+    border: 1px solid $SURFACE_HOVER_ALT;
 }
 
 /* ========================
@@ -146,7 +222,7 @@ QComboBox QAbstractItemView {
    ======================== */
 
 QListWidget {
-    background-color: #181825;
+    background-color: $SURFACE;
     border: none;
     border-radius: 8px;
     padding: 5px;
@@ -159,13 +235,14 @@ QListWidget::item {
 }
 
 QListWidget::item:hover {
-    background-color: #313244;
+    background-color: $SURFACE_ALT;
 }
 
 QListWidget::item:selected {
-    background-color: #45405f;
-    color: #cba6f7;
+    background-color: $SURFACE_ACTIVE;
+    color: $ACCENT;
 }
+
 
 /* ========================
    PESTAÑAS Y SCROLL
@@ -176,21 +253,23 @@ QTabWidget::pane {
 }
 
 QTabBar::tab {
-    background-color: #181825;
-    color: #a6adc8;
+    background-color: $SURFACE;
+    color: $TEXT_MUTED;
     padding: 9px 15px;
     border-radius: 6px;
 }
 
 QTabBar::tab:selected {
-    background-color: #45405f;
-    color: #cba6f7;
+    background-color: $SURFACE_ACTIVE;
+    color: $ACCENT;
 }
 
-QScrollArea {
-    border: none;
-    background: transparent;
-}
+/* Scroll areas */
+
+
+
+
+
 
 /* ========================
    CHECKBOX
@@ -210,13 +289,13 @@ QCheckBox::indicator {
    ======================== */
 
 QMessageBox {
-    background-color: #1e1e2e;
-    color: #cdd6f4;
+    background-color: $BACKGROUND;
+    color: $TEXT;
 }
 
 QMessageBox QLabel {
     background-color: transparent;
-    color: #cdd6f4;
+    color: $TEXT;
     padding: 8px;
 }
 
@@ -226,20 +305,20 @@ QMessageBox QDialogButtonBox {
 }
 
 QMessageBox QPushButton {
-    background-color: #313244;
-    color: #cdd6f4;
-    border: 1px solid #45475a;
+    background-color: $SURFACE_ALT;
+    color: $TEXT;
+    border: 1px solid $SURFACE_HOVER_ALT;
     border-radius: 6px;
     padding: 9px 16px;
     min-width: 70px;
 }
 
 QMessageBox QPushButton:hover {
-    background-color: #45475a;
+    background-color: $SURFACE_HOVER_ALT;
 }
 
 QMessageBox QPushButton:default {
-    border: 1px solid #cba6f7;
+    border: 1px solid $ACCENT;
 }
 /* ========================
    BIBLIOTECA
@@ -258,46 +337,39 @@ QListWidget#LibraryList::item {
     background: transparent;
 }
 
-QFrame#MangaCard {
-    background-color: #181825;
-    border: 1px solid #313244;
-    border-radius: 10px;
-}
 
-QFrame#MangaCard:hover {
-    background-color: #242438;
-    border: 1px solid #cba6f7;
-}
+
+
 QListWidget#LibraryList::item:hover {
-    background-color: #313244;
+    background-color: $SURFACE_ALT;
 }
 
 QListWidget#LibraryList::item:selected {
-    background-color: #45405f;
-    color: #cba6f7;
+    background-color: $SURFACE_ACTIVE;
+    color: $ACCENT;
 }
 /* ========================
    MANGA CARDS
    ======================== */
 
 QFrame#MangaCard {
-    background-color: #181825;
-    border: 1px solid #313244;
+    background-color: $SURFACE;
+    border: 1px solid $SURFACE_ALT;
     border-radius: 10px;
 }
 
 QFrame#MangaCard:hover {
-    background-color: #242438;
-    border: 1px solid #cba6f7;
+    background-color: $SURFACE_HOVER;
+    border: 1px solid $ACCENT;
 }
 
 QLabel#MangaCardCover {
     border-radius: 6px;
-    color: #9399b2;
+    color: $TEXT_SUBTLE;
 }
 
 QLabel#MangaCardTitle {
-    color: #cdd6f4;
+    color: $TEXT;
     font-size: 13px;
     font-weight: bold;
     background: transparent;
@@ -305,7 +377,7 @@ QLabel#MangaCardTitle {
 }
 
 QLabel#MangaCardOriginal {
-    color: #9399b2;
+    color: $TEXT_SUBTLE;
     font-size: 11px;
     background: transparent;
 }
@@ -315,31 +387,31 @@ QLabel#MangaCardOriginal {
    ======================== */
 
 QFrame#MangaListItem {
-    background-color: #181825;
+    background-color: $SURFACE;
     border: 1px solid transparent;
     border-radius: 9px;
 }
 
 QFrame#MangaListItem:hover {
-    background-color: #242438;
-    border: 1px solid #cba6f7;
+    background-color: $SURFACE_HOVER;
+    border: 1px solid $ACCENT;
 }
 
 QLabel#MangaListCover {
-    background-color: #313244;
+    background-color: $SURFACE_ALT;
     border-radius: 5px;
-    color: #9399b2;
+    color: $TEXT_SUBTLE;
 }
 
 QLabel#MangaListTitle {
-    color: #cdd6f4;
+    color: $TEXT;
     font-size: 14px;
     font-weight: bold;
     background: transparent;
 }
 
 QLabel#MangaListOriginal {
-    color: #9399b2;
+    color: $TEXT_SUBTLE;
     font-size: 11px;
     background: transparent;
 }
@@ -348,60 +420,60 @@ QLabel#MangaListOriginal {
    ======================== */
 
 QLineEdit#LibrarySearch {
-    background-color: #181825;
-    border: 1px solid #313244;
+    background-color: $SURFACE;
+    border: 1px solid $SURFACE_ALT;
     border-radius: 8px;
     padding: 9px 12px;
 }
 
 QLineEdit#LibrarySearch:focus {
-    border: 1px solid #cba6f7;
+    border: 1px solid $ACCENT;
 }
 
 QPushButton#ViewModeButton {
-    background-color: #181825;
-    color: #a6adc8;
-    border: 1px solid #313244;
+    background-color: $SURFACE;
+    color: $TEXT_MUTED;
+    border: 1px solid $SURFACE_ALT;
     border-radius: 8px;
     padding: 9px 12px;
 }
 
 QPushButton#ViewModeButton:hover {
-    background-color: #313244;
+    background-color: $SURFACE_ALT;
 }
 
 QPushButton#ViewModeButton:checked {
-    background-color: #45405f;
-    color: #cba6f7;
-    border: 1px solid #585b70;
+    background-color: $SURFACE_ACTIVE;
+    color: $ACCENT;
+    border: 1px solid $SURFACE_PRESSED;
 }
 /* ========================
    SELECCION DE MANGAS
    ======================== */
 
 QFrame#MangaCard[selected="true"] {
-    background-color: #242438;
-    border: 1px solid #cba6f7;
+    background-color: $SURFACE_HOVER;
+    border: 1px solid $ACCENT;
 }
 
 QFrame#MangaListItem[selected="true"] {
-    background-color: #242438;
-    border: 1px solid #cba6f7;
+    background-color: $SURFACE_HOVER;
+    border: 1px solid $ACCENT;
 }
 /* =========================
    MangaView
 ========================= */
 
 QLabel#MangaCover {
-    background-color: #181825;
-    border: 1px solid #313244;
+    background-color: $SURFACE;
+    border: 1px solid $SURFACE_ALT;
     border-radius: 10px;
-    color: #9399b2;
+    color: $TEXT_SUBTLE;
 }
 
 QGroupBox#MangaSection {
-    background-color: #181825;
-    border: 1px solid #313244;
+    background-color: $SURFACE;
+    border: 1px solid $SURFACE_ALT;
     border-radius: 10px;
     margin-top: 14px;
     padding: 12px;
@@ -413,78 +485,78 @@ QGroupBox#MangaSection::title {
     subcontrol-position: top left;
     left: 12px;
     padding: 0 6px;
-    color: #cba6f7;
+    color: $ACCENT;
 }
 
 QFrame#ChapterCard {
-    background-color: #1e1e2e;
-    border: 1px solid #313244;
+    background-color: $BACKGROUND;
+    border: 1px solid $SURFACE_ALT;
     border-radius: 9px;
 }
 
 QFrame#ChapterCard:hover {
-    border: 1px solid #45405f;
+    border: 1px solid $SURFACE_ACTIVE;
 }
 
 QLabel#ChapterTitle {
-    color: #cdd6f4;
+    color: $TEXT;
     font-size: 14px;
     font-weight: bold;
     background: transparent;
 }
 
 QLabel#VersionLabel {
-    color: #cdd6f4;
+    color: $TEXT;
     background: transparent;
 }
 
 QLabel#VersionStatus {
-    color: #a6adc8;
+    color: $TEXT_MUTED;
     background: transparent;
 }
 
 QPushButton#Secondary {
-    background-color: #313244;
-    color: #cdd6f4;
+    background-color: $SURFACE_ALT;
+    color: $TEXT;
     border: 1px solid transparent;
     border-radius: 7px;
     padding: 7px 10px;
 }
 
 QPushButton#Secondary:hover {
-    background-color: #45405f;
-    border: 1px solid #585b70;
+    background-color: $SURFACE_ACTIVE;
+    border: 1px solid $SURFACE_PRESSED;
 }
 
 QPushButton#Danger {
-    background-color: #313244;
-    color: #f38ba8;
+    background-color: $SURFACE_ALT;
+    color: $DANGER;
     border: 1px solid transparent;
     border-radius: 7px;
     padding: 7px 10px;
 }
 
 QPushButton#Danger:hover {
-    background-color: #49283a;
-    border: 1px solid #f38ba8;
+    background-color: $DANGER_BG;
+    border: 1px solid $DANGER;
 }
 QPushButton#BackButton {
-    background-color: #313244;
-    color: #cdd6f4;
-    border: 1px solid #45405f;
+    background-color: $SURFACE_ALT;
+    color: $TEXT;
+    border: 1px solid $SURFACE_ACTIVE;
     border-radius: 8px;
     padding: 7px 12px;
     font-weight: bold;
 }
 
 QPushButton#BackButton:hover {
-    background-color: #45405f;
-    border: 1px solid #cba6f7;
-    color: #cba6f7;
+    background-color: $SURFACE_ACTIVE;
+    border: 1px solid $ACCENT;
+    color: $ACCENT;
 }
 
 QPushButton#BackButton:pressed {
-    background-color: #585b70;
+    background-color: $SURFACE_PRESSED;
 }
 QListWidget#MangaTitlesList {
     background: transparent;
@@ -494,72 +566,72 @@ QListWidget#MangaTitlesList {
 }
 
 QListWidget#MangaTitlesList::item {
-    background-color: #1e1e2e;
-    color: #cdd6f4;
+    background-color: $BACKGROUND;
+    color: $TEXT;
     border-radius: 5px;
     padding: 5px 8px;
     margin: 1px 0;
 }
 
 QListWidget#MangaTitlesList::item:hover {
-    background-color: #313244;
+    background-color: $SURFACE_ALT;
 }
 
 QListWidget#MangaTitlesList::item:selected {
-    background-color: #45405f;
-    color: #cba6f7;
+    background-color: $SURFACE_ACTIVE;
+    color: $ACCENT;
 }
 QFrame#ChapterSeparator {
-    background-color: #313244;
+    background-color: $SURFACE_ALT;
     border: none;
     max-height: 1px;
 }
 /* Estados de versiones */
 
 QLabel#VersionStatus[status="pending"] {
-    color: #f9e2af;
-    background-color: #45405f;
+    color: $WARNING;
+    background-color: $SURFACE_ACTIVE;
     border-radius: 6px;
     padding: 4px 8px;
 }
 
 QLabel#VersionStatus[status="downloading"] {
-    color: #89dceb;
-    background-color: #263b4d;
+    color: $INFO;
+    background-color: $INFO_BG;
     border-radius: 6px;
     padding: 4px 8px;
 }
 
 QLabel#VersionStatus[status="completed"] {
-    color: #a6e3a1;
-    background-color: #263b35;
+    color: $SUCCESS;
+    background-color: $SUCCESS_BG;
     border-radius: 6px;
     padding: 4px 8px;
 }
 
 QLabel#VersionStatus[status="error"] {
-    color: #f38ba8;
-    background-color: #49283a;
+    color: $DANGER;
+    background-color: $DANGER_BG;
     border-radius: 6px;
     padding: 4px 8px;
 }
 /* Scroll de MangaView */
 
 QScrollBar:vertical {
-    background-color: #181825;
+    background-color: $SURFACE;
     width: 10px;
     border: none;
     margin: 0;
 }
 
 QScrollBar::handle:vertical {
-    background-color: #45405f;
+    background-color: $SURFACE_ACTIVE;
     border-radius: 5px;
     min-height: 35px;
 }
 
 QScrollBar::handle:vertical:hover {
-    background-color: #585b70;
+    background-color: $SURFACE_PRESSED;
 }
 
 QScrollBar::add-line:vertical,
@@ -573,18 +645,209 @@ QScrollBar::sub-page:vertical {
 }
 
 QLabel#MangaDetailTitle {
-    color: #CDD6F4;
+    color: $TEXT;
     font-size: 25px;
     font-weight: bold;
 }
 
 QLabel#MangaStatus {
-    background-color: #313244;
-    color: #CBA6F7;
-    border: 1px solid #45475A;
+    background-color: $SURFACE_ALT;
+    color: $ACCENT;
+    border: 1px solid $SURFACE_HOVER_ALT;
     border-radius: 6px;
     padding: 5px 10px;
     max-width:200px;
 }
+QPushButton#LibraryFilterButton {
+    background-color: #191C23;
+    color: #A1A1AA;
+    border: 1px solid #30343D;
+    border-radius: 8px;
+    padding: 8px 16px;
+}
 
-"""
+QPushButton#LibraryFilterButton:hover {
+    background-color: #252932;
+    color: #E5E7EB;
+}
+
+QPushButton#LibraryFilterButton:checked {
+    background-color: $ACCENT_STRONG;
+    color: white;
+    border: 1px solid $ACCENT_STRONG_HOVER;
+}
+
+/* =========================
+   PLUGINS
+   ========================= */
+
+QLabel#PluginCategoryTitle {
+    color: $TEXT;
+    font-size: 17px;
+    font-weight: bold;
+    background: transparent;
+}
+
+QLabel#PluginCategoryCount {
+    background-color: $SURFACE_ALT;
+    color: $ACCENT;
+    border-radius: 10px;
+    padding: 3px 9px;
+    font-size: 11px;
+    font-weight: bold;
+}
+
+QFrame#PluginSeparator {
+    background-color: $SURFACE_ALT;
+    border: none;
+    max-height: 1px;
+}
+
+
+
+
+
+QLabel#PluginName {
+    color: $TEXT;
+    font-size: 15px;
+    font-weight: bold;
+    background: transparent;
+}
+
+QLabel#PluginVersion {
+    color: $TEXT_SUBTLE;
+    font-size: 11px;
+    background: transparent;
+}
+
+QLabel#PluginDescription {
+    color: $TEXT_MUTED;
+    font-size: 12px;
+    background: transparent;
+}
+
+QLabel#PluginStatus {
+    border-radius: 6px;
+    padding: 4px 8px;
+    font-size: 11px;
+    font-weight: bold;
+}
+
+QLabel#PluginStatus[status="active"] {
+    background-color: $SUCCESS_BG;
+    color: $SUCCESS;
+}
+
+QLabel#PluginStatus[status="inactive"] {
+    background-color: $SURFACE_ALT;
+    color: $TEXT_SUBTLE;
+}
+
+QPushButton#PluginToggle {
+    border-radius: 7px;
+    padding: 8px 12px;
+    font-weight: bold;
+}
+
+QPushButton#PluginToggle[pluginState="active"] {
+    background-color: $SURFACE_ALT;
+    color: $DANGER;
+    border: 1px solid $SURFACE_HOVER_ALT;
+}
+
+QPushButton#PluginToggle[pluginState="active"]:hover {
+    background-color: $DANGER_BG;
+    border: 1px solid $DANGER;
+}
+
+QPushButton#PluginToggle[pluginState="inactive"] {
+    background-color: $SURFACE_ACTIVE;
+    color: $ACCENT;
+    border: 1px solid $SURFACE_PRESSED;
+}
+
+QPushButton#PluginToggle[pluginState="inactive"]:hover {
+    background-color: $ACCENT_STRONG;
+    color: white;
+}
+
+QLabel#PluginEmpty {
+    color: $TEXT_DISABLED;
+    font-size: 12px;
+    padding: 8px 2px;
+    background: transparent;
+}
+
+
+
+/* Contenedor de tarjetas */
+QFrame#PluginCard {
+    background-color: $SURFACE;
+    border: 1px solid $SURFACE_ALT;
+    border-radius: 10px;
+    max-width: 360px;
+}
+
+QFrame#PluginCard:hover {
+    background-color: $SURFACE_HOVER;
+    border: 1px solid $ACCENT;
+}
+
+
+/* ==========================================
+   CONTENEDORES PRINCIPALES
+========================================== */
+
+QMainWindow {
+    background-color: $BACKGROUND;
+}
+
+QWidget#MainContent {
+    background-color: $BACKGROUND;
+}
+
+QStackedWidget#MainPages {
+    background-color: $BACKGROUND;
+    border: none;
+}
+
+/* Fondo de las áreas desplazables */
+QScrollArea {
+    background-color: $BACKGROUND;
+    border: none;
+}
+
+QScrollArea QWidget#qt_scrollarea_viewport {
+    background-color: $BACKGROUND;
+}
+
+QAbstractScrollArea::viewport {
+    background-color: $BACKGROUND;
+    border: none;
+}
+/* ==========================================
+   PLUGINS VIEW - CONTENEDORES
+========================================== */
+
+QWidget#PluginsView {
+    background-color: $BACKGROUND;
+}
+
+QScrollArea#PluginsScrollArea {
+    background-color: $BACKGROUND;
+    border: none;
+}
+
+QScrollArea#PluginsScrollArea QWidget#qt_scrollarea_viewport {
+    background-color: $BACKGROUND;
+    border: none;
+}
+
+QWidget#PluginsContent {
+    background-color: $BACKGROUND;
+    border: none;
+}
+""")
+
+
+APP_STYLE = _STYLE_TEMPLATE.substitute(PALETTE)

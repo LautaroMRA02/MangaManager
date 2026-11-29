@@ -241,6 +241,341 @@
                 }
             ],
             "chapters": []
+        },
+        {
+            "id": "a67e8245-9c50-42ac-9c13-46767b84917e",
+            "titles": [
+                {
+                    "language": "ja-ro",
+                    "name": "Yowa Yowa Sensei",
+                    "original": false
+                },
+                {
+                    "language": "ja",
+                    "name": "よわよわ先生",
+                    "original": false
+                },
+                {
+                    "language": "ja-ro",
+                    "name": "Yowayowa Sensei",
+                    "original": false
+                },
+                {
+                    "language": "en",
+                    "name": "Feeble Feeble–sensei",
+                    "original": false
+                },
+                {
+                    "language": "en",
+                    "name": "Yowayowa Teacher",
+                    "original": false
+                },
+                {
+                    "language": "en",
+                    "name": "Weak-kneed Teacher",
+                    "original": false
+                },
+                {
+                    "language": "pt-br",
+                    "name": "Professora Frágil",
+                    "original": false
+                },
+                {
+                    "language": "ru",
+                    "name": "Учитель Ёваёва",
+                    "original": false
+                },
+                {
+                    "language": "vi",
+                    "name": "Cô Giáo Mong Manh",
+                    "original": false
+                },
+                {
+                    "language": "vi",
+                    "name": "Cô Giáo Mỏng Manh",
+                    "original": false
+                }
+            ],
+            "description": "It's the start of a new school year. The new homeroom teacher for Abikura-kun, a second-year high school boy, is Hiyori Hiwamura, who is known as \"Scary Scary–sensei,\" rumored to curse you if she gets offended! One day after school, Abikura-kun witnessed the other side of Scary Scary–sensei... and he is shocked by the gap between reputation and reality!",
+            "cover": "library/covers/b64cdcc2-b4e9-48f7-b45e-7f6e80aabd3a.jpg",
+            "status": "unknown",
+            "sources": [
+                {
+                    "id": "b64cdcc2-b4e9-48f7-b45e-7f6e80aabd3a",
+                    "name": "MangaDex",
+                    "url": "https://mangadex.org/title/b64cdcc2-b4e9-48f7-b45e-7f6e80aabd3a"
+                }
+            ],
+            "chapters": []
+        },
+        {
+            "id": "0afee370-6e05-40ef-b82e-adeda882a6cb",
+            "titles": [
+                {
+                    "language": "ja-ro",
+                    "name": "Shingeki no Eroko-san: Hen na Oneesan wa Danshi Kousei to Nakayoku Naritai",
+                    "original": false
+                },
+                {
+                    "language": "ja",
+                    "name": "進撃のえろ子さん　～変なお姉さんは男子高生と仲良くなりたい～",
+                    "original": false
+                },
+                {
+                    "language": "en",
+                    "name": "Eroko-san on the Attack",
+                    "original": false
+                },
+                {
+                    "language": "ko",
+                    "name": "진격의 에로코 씨",
+                    "original": false
+                },
+                {
+                    "language": "pt-br",
+                    "name": "Eroko-san ao ataque",
+                    "original": false
+                },
+                {
+                    "language": "ru",
+                    "name": "Атака на Эроко ~Взрослая сестренка, которая хочет стать ближе со старшеклассником~",
+                    "original": false
+                },
+                {
+                    "language": "ru",
+                    "name": "Затворница-извращенка Эроко",
+                    "original": false
+                },
+                {
+                    "language": "zh",
+                    "name": "进击的小色女",
+                    "original": false
+                },
+                {
+                    "language": "en",
+                    "name": "Attack of Eroko-san: The strange Onee-san wants to become friends with high school boys",
+                    "original": false
+                }
+            ],
+            "description": "Shindou Eruko, a glasses, big breasted beauty, found a job as a handyman for the Amaguri Handyman service after her NEET life comes to an end as her savings ran out. She immediately falls for her co-worker Hoshi-kun on their first day working together, but there's a problem: Hoshi-kun is a high school boy, while Eruko is a 27 years old onee-san who has trouble telling reality and delusions apart. She ends up constantly scheming to get close to Hoshi-kun to turn many of her delusions into reality, but after several near-misses, it became apparent to Eruko that Hoshi-kun does, indeed, have feelings toward her.\n  \nThis manga takes place after Vol.14 in  [Henjo - Hen na Joshi Kousei Amaguri Senko](https://mangadex.org/title/15331/henjyo-the-strange-female-high-schooler-amaguri-senko)",
+            "cover": "library/covers/bdfc7777-f1ee-4131-82cb-2fb5861d32e1.jpg",
+            "status": "unknown",
+            "sources": [
+                {
+                    "id": "bdfc7777-f1ee-4131-82cb-2fb5861d32e1",
+                    "name": "MangaDex",
+                    "url": "https://mangadex.org/title/bdfc7777-f1ee-4131-82cb-2fb5861d32e1"
+                }
+            ],
+            "chapters": []
+        },
+        {
+            "id": "10bfbb3e-5d4b-48bf-b142-e015c906e54b",
+            "titles": [
+                {
+                    "language": "en",
+                    "name": "Shingeki no Kyojin Chibi 4-Koma! Training Squad",
+                    "original": false
+                }
+            ],
+            "description": "The original strips that were on the official Shingeki website.",
+            "cover": "library/covers/84aecfbd-e5aa-40a5-ae28-8ef49ea6e43f.jpg",
+            "status": "unknown",
+            "sources": [
+                {
+                    "id": "84aecfbd-e5aa-40a5-ae28-8ef49ea6e43f",
+                    "name": "MangaDex",
+                    "url": "https://mangadex.org/title/84aecfbd-e5aa-40a5-ae28-8ef49ea6e43f"
+                }
+            ],
+            "chapters": []
+        },
+        {
+            "id": "044a59da-ff14-4d07-9ea8-119ad5d6c75a",
+            "titles": [
+                {
+                    "language": "ja-ro",
+                    "name": "One Piece",
+                    "original": false
+                },
+                {
+                    "language": "ja",
+                    "name": "ワンピース",
+                    "original": false
+                },
+                {
+                    "language": "uk",
+                    "name": "Ван Піс",
+                    "original": false
+                },
+                {
+                    "language": "ru",
+                    "name": "One Piece. Большой куш",
+                    "original": false
+                },
+                {
+                    "language": "ru",
+                    "name": "Ван Пис",
+                    "original": false
+                },
+                {
+                    "language": "fa",
+                    "name": "وان پیس",
+                    "original": false
+                },
+                {
+                    "language": "hi",
+                    "name": "वन पीस",
+                    "original": false
+                },
+                {
+                    "language": "bn",
+                    "name": "ওয়ান পিস",
+                    "original": false
+                },
+                {
+                    "language": "ne",
+                    "name": "वान पिस",
+                    "original": false
+                },
+                {
+                    "language": "ne",
+                    "name": "वान पीस",
+                    "original": false
+                },
+                {
+                    "language": "ta",
+                    "name": "ஒன் பீஸ்",
+                    "original": false
+                },
+                {
+                    "language": "th",
+                    "name": "วันพีซ",
+                    "original": false
+                },
+                {
+                    "language": "mn",
+                    "name": "Уан Пийс",
+                    "original": false
+                },
+                {
+                    "language": "kk",
+                    "name": "Уан Пис",
+                    "original": false
+                },
+                {
+                    "language": "kk",
+                    "name": "One Piece. Батпан құйрық",
+                    "original": false
+                },
+                {
+                    "language": "kk",
+                    "name": "Бір бөлік",
+                    "original": false
+                },
+                {
+                    "language": "he",
+                    "name": "וואן פיס",
+                    "original": false
+                },
+                {
+                    "language": "ar",
+                    "name": "ون بيس",
+                    "original": false
+                },
+                {
+                    "language": "ar",
+                    "name": "قطعة واحدة",
+                    "original": false
+                },
+                {
+                    "language": "zh",
+                    "name": "海贼王",
+                    "original": false
+                },
+                {
+                    "language": "zh",
+                    "name": "海盗路飞",
+                    "original": false
+                },
+                {
+                    "language": "zh",
+                    "name": "航海王",
+                    "original": false
+                },
+                {
+                    "language": "zh-hk",
+                    "name": "海賊王",
+                    "original": false
+                },
+                {
+                    "language": "my",
+                    "name": "ဝမ်းပိစ်",
+                    "original": false
+                },
+                {
+                    "language": "vi",
+                    "name": "Đảo Hải Tặc",
+                    "original": false
+                },
+                {
+                    "language": "vi",
+                    "name": "Vua Hải Tặc",
+                    "original": false
+                },
+                {
+                    "language": "ms",
+                    "name": "Budak Getah",
+                    "original": false
+                },
+                {
+                    "language": "ko",
+                    "name": "원피스",
+                    "original": false
+                },
+                {
+                    "language": "te",
+                    "name": "వన్ పీస్",
+                    "original": false
+                },
+                {
+                    "language": "be",
+                    "name": "Ўан Піс",
+                    "original": false
+                },
+                {
+                    "language": "be",
+                    "name": "Ўанпіс",
+                    "original": false
+                },
+                {
+                    "language": "be",
+                    "name": "Ўан-Піс",
+                    "original": false
+                },
+                {
+                    "language": "en",
+                    "name": "One Piece",
+                    "original": false
+                },
+                {
+                    "language": "ur",
+                    "name": "ون پیس",
+                    "original": false
+                }
+            ],
+            "description": "From Viz:\nAs a child, Monkey D. Luffy was inspired to become a pirate by listening to the tales of \"Red-Haired\" Shanks. But his life changed when Luffy accidentally ate the Gum-Gum Devil Fruit and gained the power to stretch like rubber at the cost of never being able to swim again. Years later, still vowing to become the king of the pirates, Luffy sets out on his adventure one guy alone in a rowboat, in search of the legendary \"One Piece,\" said to be the greatest treasure in the world.\n\nThe best-selling manga in history and tied with Superman for the best-selling comics in history.\n\n---\n\n**Note:**  \n**Because a takedown notice was sent to MangaDex from the owners of this series, English fan translations of One Piece are unable to be posted at this time. The series can be read in its entirety at [the official Shonen Jump website,](https://www.viz.com/shonenjump/chapters/one-piece) with the first and latest three chapters available at any time and the rest accessible with a Shonen Jump membership (which costs about $2 a month and can be accessed via a VPN if you are outside the US). The three most recent chapters can also be read on MangaPlus for free by clicking the chapter links below.**\n\n---\n- **The Best-Selling Manga in History**\n- **Won the 41st Japan Cartoonists Association Award Grand Prize alongside Neko Darake in 2012** \n- **Received the Kumamoto Prefecture Honorary Prize in 2018**",
+            "cover": "library/covers/mangadex_a1c7c817-4e59-43b7-9365-09675a149a6f.jpg",
+            "status": "unknown",
+            "sources": [
+                {
+                    "id": "a1c7c817-4e59-43b7-9365-09675a149a6f",
+                    "plugin_id": "mangadex",
+                    "name": "MangaDex",
+                    "url": "https://mangadex.org/title/a1c7c817-4e59-43b7-9365-09675a149a6f"
+                }
+            ],
+            "chapters": []
         }
     ]
 }

@@ -1,15 +1,23 @@
 from PySide6.QtWidgets import (
     QMainWindow, QWidget, QHBoxLayout,
     QVBoxLayout, QPushButton, QStackedWidget,
-    QInputDialog, QMessageBox, QFrame
+    QInputDialog, QMessageBox, QFrame, QButtonGroup
 )   
 import shutil
 from pathlib import Path
+import requests
+from urllib.parse import urlparse
+
 
 from PySide6.QtWidgets import QDialog
 
 from app.core.database import LibraryDatabase
 from app.core.config import AppConfig
+
+from app.core.library_registry import create_library_manager
+from app.core.plugin_registry import create_plugin_manager
+
+
 from app.models.manga import (
     Manga,
     MangaTitle,
@@ -27,6 +35,7 @@ from app.gui.views.downloads_view import DownloadsView
 from app.gui.views.editor_view import EditorView
 from app.gui.views.settings_view import SettingsView
 from app.gui.views.source_search_view import SourceSearchView
+from app.gui.views.plugins_view import PluginsView
 
 from app.gui.dialogs.add_manga_dialog import AddMangaDialog
 
@@ -38,6 +47,11 @@ class MainWindow(QMainWindow):
         self.database = LibraryDatabase()
         self.config = AppConfig()
 
+        # Administrador de bibliotecas externas
+        self.plugin_manager = create_plugin_manager()
+        self.library_manager = create_library_manager(
+            self.plugin_manager
+        )
         self.setWindowTitle("Manga Manager")
         self.resize(1100, 750)
         self.setMinimumSize(850, 600)
@@ -48,6 +62,7 @@ class MainWindow(QMainWindow):
 
     def setup_ui(self):
         central = QWidget()
+        central.setObjectName("MainContent")
         self.setCentralWidget(central)
 
         root = QHBoxLayout(central)
@@ -73,29 +88,39 @@ class MainWindow(QMainWindow):
         sidebar_layout.addWidget(app_title)
 
         self.pages = QStackedWidget()
-
+        self.pages.setObjectName("MainPages")
+        
         self.library_view = LibraryView()
         self.manga_view = MangaView()
         self.downloads_view = DownloadsView()
         self.editor_view = EditorView()
         self.settings_view = SettingsView(self.config)
-        self.source_search_view = SourceSearchView()
-
+        self.source_search_view = SourceSearchView(
+            self.library_manager,
+            self
+        )
+        self.plugins_view = PluginsView(
+            self.plugin_manager,
+            self
+        )
+        self.plugins_view.plugins_changed.connect(
+            self.refresh_plugins
+        )
         self.pages.addWidget(self.library_view)
         self.pages.addWidget(self.manga_view)
         self.pages.addWidget(self.downloads_view)
         self.pages.addWidget(self.editor_view)
         self.pages.addWidget(self.settings_view)
         self.pages.addWidget(self.source_search_view)
+        self.pages.addWidget(self.plugins_view)
         self.nav_buttons = []
-
         navigation = [
             ("Biblioteca", 0),
-            ("Buscar en MangaDex", 5),
+            ("Buscar", 5),
             ("Descargas", 2),
+            ("Plugins", 6),
             ("Editor", 3),
         ]
-
         for label, page_index in navigation:
             button = QPushButton(label)
             button.setObjectName("SidebarButton")
@@ -167,7 +192,7 @@ class MainWindow(QMainWindow):
             self.edit_chapter_version
         )
         self.source_search_view.manga_selected.connect(
-            self.import_mangadex_manga
+            self.import_library_manga
         )
         self.navigate(0)
 
@@ -247,54 +272,103 @@ class MainWindow(QMainWindow):
             )
 
 
-    def import_mangadex_manga(self, result):
-        # Comprobar si ya existe
+
+    def import_library_manga(self, result):
+        library = self.source_search_view.current_library
+
+        if library is None or not library.enabled:
+            QMessageBox.warning(
+                self,
+                "Biblioteca no disponible",
+                "La biblioteca seleccionada ya no está disponible."
+            )
+            return
+
+        # Comprobar si el manga ya está importado desde esta fuente.
         for existing in self.database.get_all():
             for source in existing.sources:
+                same_plugin = (
+                    source.get("plugin_id") == library.plugin_id
+                )
+
+                # Compatibilidad con registros anteriores a plugin_id.
+                same_legacy_source = (
+                    source.get("name") == library.name
+                    and source.get("id") == result.source_id
+                )
+
                 if (
-                    source.get("name") == "MangaDex"
+                    (same_plugin or same_legacy_source)
                     and source.get("id") == result.source_id
                 ):
                     QMessageBox.information(
                         self,
                         "Manga existente",
-                        "Este manga ya está en tu biblioteca.",
+                        "Este manga ya está en tu biblioteca."
                     )
                     return
 
         cover_path = None
 
         try:
-            # Descargar portada
+            # Descargar portada.
             if result.cover_url:
                 project_root = Path(__file__).resolve().parents[2]
                 covers_dir = project_root / "library" / "covers"
                 covers_dir.mkdir(parents=True, exist_ok=True)
 
-                cover_file = f"{result.source_id}.jpg"
+                # Obtener la extensión de la imagen.
+                image_path = urlparse(result.cover_url).path
+                extension = Path(image_path).suffix.lower()
+
+                if extension not in (
+                    ".jpg", ".jpeg", ".png", ".webp", ".avif"
+                ):
+                    extension = ".jpg"
+
+                cover_file = f"{library.plugin_id}_{result.source_id}{extension}"
                 cover_absolute = covers_dir / cover_file
 
-                response = self.scraper_download_cover(result.cover_url)
+                response = requests.get(
+                    result.cover_url,
+                    timeout=20
+                )
+                response.raise_for_status()
 
-                with open(cover_absolute, "wb") as file:
-                    file.write(response)
+                cover_absolute.write_bytes(response.content)
 
-                cover_path = f"library/covers/{cover_file}"
+                cover_path = str(
+                    cover_absolute.relative_to(project_root)
+                )
 
-            # Crear manga
-            manga = Manga(
-                titles=[
+            # Preparar títulos.
+            manga_titles = [
+                MangaTitle(
+                    language=item["language"],
+                    name=item["name"],
+                    original=item["original"],
+                )
+                for item in result.titles
+            ]
+
+            # Algunas bibliotecas podrían no proporcionar títulos alternativos.
+            if not manga_titles:
+                manga_titles.append(
                     MangaTitle(
-                        language=item["language"],
-                        name=item["name"],
-                        original=item["original"],
+                        language=result.original_language or "unknown",
+                        name=result.title,
+                        original=True,
                     )
-                    for item in result.titles
-                ],
+                )
+
+            # Crear manga.
+            manga = Manga(
+                titles=manga_titles,
                 sources=[
                     {
                         "id": result.source_id,
-                        "name": "MangaDex",
+                        "plugin_id": library.plugin_id,
+                        "name": library.name,
                         "url": result.url,
                     }
                 ],
@@ -303,12 +377,12 @@ class MainWindow(QMainWindow):
             )
 
             self.database.add_manga(manga)
-            self.library_view.render()
+            self.refresh_library()
 
             QMessageBox.information(
                 self,
                 "Importación",
-                f"{result.title} agregado a la biblioteca.",
+                f"{result.title} agregado a la biblioteca."
             )
 
         except Exception as error:
@@ -318,16 +392,8 @@ class MainWindow(QMainWindow):
                 f"No se pudo importar el manga:\n{error}",
             )
 
-
-    def scraper_download_cover(self, url):
-        response = self.source_search_view.scraper.session.get(
-            url,
-            timeout=20,
-        )
-        response.raise_for_status()
-
-        return response.content
-
+    def refresh_plugins(self):
+        self.source_search_view.refresh_libraries()
 
     def open_manga(self, manga_id):
         try:
