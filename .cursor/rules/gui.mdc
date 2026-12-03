@@ -1,0 +1,14 @@
+---
+description: Convenciones de interfaz PySide6
+globs: app/gui/**/*.py
+alwaysApply: false
+---
+
+# GUI
+
+Tema oscuro. Estilos globales y paleta en `app/gui/styles.py`. No crear un segundo sistema de estilos.
+
+- Reutilizables: `app/gui/components/`. `MangaCard` queda en `manga_card.py`. No crear `widgets/`.
+- Diálogos: `app/gui/dialogs/`. Vistas: `app/gui/views/`. Ventana: `app/gui/main_window.py`.
+- Los diálogos usan el mismo tema oscuro.
+- Jerarquía clara y espacio suficiente. No reservar hueco vacío en listas ni amontonar controles.

@@ -1,0 +1,20 @@
+---
+description: Contexto mínimo y forma de trabajo de Manga Manager
+alwaysApply: true
+---
+
+# Manga Manager
+
+App de escritorio en Python y PySide6 (Linux). Administra una biblioteca de manga y, más adelante, la producción de videos para YouTube. Prioridad: un flujo usable antes que arquitectura nueva.
+
+Persistencia actual: JSON y la base que ya usan los módulos de `app/core/`. No existe `ProjectManager`.
+
+## Forma de trabajo
+
+- Responder en español.
+- Un cambio lógico por vez. No refactorizar ni sumar dependencias si lo que ya hay alcanza.
+- Comprobar archivos, clases y usos antes de editar. No inventar APIs ni estructuras.
+- Editar solo el bloque afectado.
+- Conservar datos ya guardados y `BaseScraper` más las dataclasses de `app/plugins/base.py`. No borrar módulos sin revisar referencias.
+- Al diseñar una función nueva, leer `rules.md`. No hace falta releerlo en cada edición pequeña.
+- Buscar con grep antes de leer un archivo largo. Leer solo el rango necesario. No releer un rango ya visto si el archivo no cambió.

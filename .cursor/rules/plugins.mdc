@@ -1,0 +1,19 @@
+---
+description: Arquitectura de plugins de bibliotecas y scraping
+globs: app/plugins/**/*.py
+alwaysApply: false
+---
+
+# Plugins
+
+Base: `PluginBase` en `app/plugins/plugin_base.py` (`name`, `plugin_id`, `version`, `category`, `description`, `enabled`).
+
+Bibliotecas: `LibraryPlugin` en `app/plugins/libraries/base.py`.
+
+Datos históricos en `app/plugins/base.py`: `MangaSearchResult`, `ChapterSearchResult`, `ChapterPage`, `BaseScraper`. No migrarlos ni borrarlos sin revisar todos los usos.
+
+- MangaDex: biblioteca con búsqueda, capítulos y páginas.
+- AniList: catálogo y metadatos. No es fuente de descarga.
+- Una biblioteca no tiene que implementar descarga si no ofrece esa capacidad.
+- `plugin_manager` y `library_manager` deben compartir la misma instancia cuando el estado habilitado tenga que coincidir.
+- HTTP con `requests` donde ya se usa.
